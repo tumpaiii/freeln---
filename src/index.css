@@ -1,0 +1,485 @@
+@import "tailwindcss";
+/* space-grotesk-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(./assets/fonts/space-grotesk-vietnamese-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* space-grotesk-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(./assets/fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* space-grotesk-latin-wght-normal */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(./assets/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+
+@theme {
+  --font-sans: "Space Grotesk Variable", sans-serif;
+}
+
+:root {
+  --color-mist: #EDF1F7;
+  --color-ivory: #FAF9F6;
+  --color-ink: #172236;
+  --color-cobalt: #254FE0;
+  --section-padding: 64px;
+  --section-gap: 32px;
+  --motion-ease: cubic-bezier(.33333, 1, .66667, 1);
+  --motion-duration: 640ms;
+  --motion-stagger: 80ms;
+}
+
+@media (min-width: 640px) {
+  :root { --section-padding: 90px; --section-gap: 48px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --section-padding: 120px; --section-gap: 60px; }
+}
+
+@keyframes mask-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(var(--rise-distance, 18px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-line > span { animation: mask-rise var(--motion-duration) var(--motion-ease) backwards; }
+  .hero-line + .hero-line > span { animation-delay: var(--motion-stagger); }
+
+  .hero-description, .hero-wordmark {
+    animation: fade-rise var(--motion-duration) var(--motion-ease) calc(2 * var(--motion-stagger)) backwards;
+  }
+  .hero-wordmark { animation-delay: calc(3 * var(--motion-stagger)); }
+}
+
+.process-intro { display: grid; gap: 1.75rem; }
+.process-card { min-height: clamp(22rem, 55svh, 32rem); scroll-margin-top: 5rem; }
+.process-card .process-image { object-position: center top; }
+@media (max-width: 639px) {
+  .process-intro { max-width: none; }
+}
+
+@media (min-width: 640px) {
+  .process-intro { position: sticky; top: 2rem; }
+}
+
+@media (min-width: 1100px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .process-section {
+    --step-offset: min(6svh, 60px);
+    min-height: calc(300svh + 2 * var(--section-padding));
+    background-attachment: fixed;
+  }
+  .process-sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    grid-template-columns: minmax(0, .5fr) minmax(0, 1fr);
+    align-content: center;
+    padding-block: 1rem;
+  }
+  .process-intro { position: static; padding-top: min(3svh, 1.5rem); }
+  .process-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding-bottom: calc(3 * var(--step-offset));
+  }
+  .process-card {
+    --distance: calc(var(--step-index) - var(--agenda-position, 0));
+    --waiting: clamp(0, var(--distance), 1);
+    --queue: max(0, var(--distance) - 1);
+    --offset: calc(var(--step-index) * var(--step-offset));
+    min-height: min(600px, 68svh);
+    transform: translateY(calc(var(--offset) + (var(--waiting) * var(--waiting) + var(--queue) * .3) * min(28svh, 260px)));
+  }
+  .process-card:has(:focus-visible) { transform: translateY(var(--offset)); }
+  .process-image {
+    transform-origin: center top;
+    transform: scale(1.08) translateY(calc((var(--agenda-position, 0) - 3) * 2%));
+  }
+}
+
+@keyframes footer-reveal {
+  from { clip-path: inset(3rem 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Keep the previous portrait underneath the wipe when direction changes. */
+.speaker-portrait { clip-path: inset(0); }
+.speaker-portrait[data-side="after"] { clip-path: inset(0 0 0 100%); }
+.speaker-copy[aria-hidden="true"] { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .speaker-portrait { transition: clip-path var(--motion-duration) var(--motion-ease); }
+  .speaker-portrait img { transition: transform var(--motion-duration) var(--motion-ease); }
+  .speaker-portrait:not([data-side="current"]) img { transform: scale(1.06); }
+  .speaker-copy[aria-hidden="false"] p {
+    animation: fade-rise var(--motion-duration) var(--motion-ease) backwards;
+  }
+  .speaker-copy[aria-hidden="false"] p:nth-child(2) { animation-delay: var(--motion-stagger); }
+  .speaker-copy[aria-hidden="false"] p:nth-child(3) { animation-delay: calc(2 * var(--motion-stagger)); }
+
+  #footer.in-view { animation: footer-reveal var(--motion-duration) var(--motion-ease); }
+  #footer.in-view > nav,
+  #footer.in-view > .footer-details {
+    --rise-distance: 3rem;
+    animation: fade-rise var(--motion-duration) var(--motion-ease) backwards;
+  }
+  #footer.in-view > .footer-details { animation-delay: var(--motion-stagger); }
+  .footer-brand.in-view svg {
+    animation: mask-rise var(--motion-duration) var(--motion-ease) var(--motion-stagger) backwards;
+  }
+}
+
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .takeaway-grid { view-timeline: --takeaway-grid block; }
+
+    .takeaway-fold {
+      backface-visibility: hidden;
+      animation: takeaway-unfold linear both;
+      animation-timeline: --takeaway-grid;
+      animation-range: entry 32% entry 90%;
+    }
+
+    .takeaway-fold[data-side="left"] {
+      --takeaway-shift: 100%;
+      --takeaway-turn: 90deg;
+    }
+
+    .takeaway-fold[data-side="right"] {
+      --takeaway-shift: -100%;
+      --takeaway-turn: -90deg;
+    }
+
+    .takeaway-fold:focus-within { animation: none; }
+
+    .takeaway-photo-image {
+      animation: takeaway-photo-travel linear both;
+      animation-timeline: --takeaway-grid;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes takeaway-unfold {
+  from { transform: perspective(500px) translateX(var(--takeaway-shift)) rotateY(var(--takeaway-turn)) scale(.7); }
+  to { transform: perspective(500px) translateX(0) rotateY(0deg) scale(1); }
+}
+
+@keyframes takeaway-photo-travel {
+  from { transform: translateY(5%) scale(1.18); }
+  to { transform: translateY(-5%) scale(1.18); }
+}
+
+@media (min-width: 640px) {
+  .takeaway-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+  .takeaway-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .testimonial-heading {
+      animation: testimonial-heading-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes testimonial-heading-reveal {
+  from { clip-path: inset(100% 0 0); transform: translateY(0.6em); }
+  to { clip-path: inset(0); transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testimonial-card {
+    position: sticky;
+    top: calc(clamp(1rem, 9svh, 5rem) + var(--card-index) * clamp(.4rem, 1.4svh, .75rem));
+    z-index: calc(var(--card-index) + 1);
+  }
+
+  @media (min-width: 1024px) {
+    .testimonial-card {
+      top: calc(clamp(2rem, 11.3svh, 6.5rem) + var(--card-index) * clamp(.65rem, 2.6svh, 1.5rem));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .attendee-panel {
+    transform: rotate(calc(7deg * (1 - var(--attendee-entry, 1)))) scale(calc(.84 + .16 * var(--attendee-entry, 1)));
+    transition: transform 400ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+
+  .attendee-name,
+  .attendee-description {
+    opacity: var(--attendee-row-entry, 1);
+    transform: translateX(calc(var(--attendee-travel) * (1 - var(--attendee-row-entry, 1))));
+  }
+
+  .attendee-name { --attendee-travel: 17vw; }
+  .attendee-description { --attendee-travel: -17vw; }
+
+  .attendee-thumb {
+    opacity: clamp(0, calc(var(--attendee-row-entry, 1) / .15), 1);
+    transform-origin: center top;
+    transform: scale(calc(.2 + .8 * var(--attendee-row-entry, 1)));
+  }
+
+  .attendee-image {
+    transform-origin: center top;
+    transform: scale(calc(1 + 4 * (1 - var(--attendee-row-entry, 1)) * (1 - var(--attendee-row-entry, 1))));
+  }
+
+  .attendee-name,
+  .attendee-description,
+  .attendee-thumb,
+  .attendee-image {
+    transition: transform 400ms cubic-bezier(.2, .75, .25, 1), opacity 250ms ease-out;
+  }
+
+  @supports (animation-timeline: view()) {
+    .attendee-heading {
+      animation: attendee-heading-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes attendee-heading-enter {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+  .attendee-panel {
+    transform: rotate(calc(4deg * (1 - var(--attendee-entry, 1)))) scale(calc(.9 + .1 * var(--attendee-entry, 1)));
+  }
+}
+
+@media (max-width: 639px), (max-height: 559px) {
+  .testimonial-card { position: relative; }
+  .testimonial-card > div { scale: 1; }
+}
+
+/* The hero stays in view while the opaque lesson section scrolls over it.
+   The wrapper contains the pin so it cannot cover subsequent sections. */
+@media (prefers-reduced-motion: no-preference) {
+  #home {
+    position: sticky;
+    top: min(0px, calc(100svh - 620px));
+    z-index: 0;
+  }
+  .hero-dropdown:not([hidden]) {
+    --rise-distance: -6px;
+    animation: fade-rise 220ms var(--motion-ease) both;
+  }
+  @media (max-width: 639px) {
+    #home { top: min(0px, calc(100svh - 640px)); }
+  }
+  @media (min-width: 768px) and (min-height: 600px) {
+    .lesson-heading {
+      position: sticky;
+      top: clamp(24px, 12svh, 120px);
+    }
+  }
+}
+
+/* Shared, responsive type and interactive surfaces */
+:root {
+  font-family: "Space Grotesk Variable", sans-serif;
+  --heading-size: clamp(2rem, 4vw, 3rem);
+  --hero-heading-size: clamp(2.1rem, 4.5vw, 4rem);
+  --copy-size: 1rem;
+  --intro-size: clamp(1rem, 1.4vw, 1.125rem);
+  --card-title-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  --card-radius: 20px;
+  --button-radius: 8px;
+}
+body { font-family: inherit; }
+#root { font-family: inherit; }
+.section-title {
+  font-size: var(--heading-size);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+.hero-title {
+  font-size: var(--hero-heading-size);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+.section-copy { font-size: var(--intro-size); line-height: 1.55; font-weight: 400; }
+.card-title { font-size: var(--card-title-size); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+.card-copy { font-size: var(--copy-size); line-height: 1.5; font-weight: 400; }
+.ui-button {
+  min-height: 48px;
+  border-radius: var(--button-radius);
+  background-color: var(--color-cobalt);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 240ms var(--motion-ease), color 240ms var(--motion-ease);
+}
+.ui-button:enabled:hover, a.ui-button:hover { background-color: #183bb9; color: white; }
+.ui-button:disabled { opacity: .45; }
+.ui-toggle { border-radius: var(--button-radius); transition: background-color 240ms var(--motion-ease), color 240ms var(--motion-ease); }
+.ui-toggle:hover { background: var(--color-cobalt); color: white; }
+.takeaway-button, .faq-button, .agenda-button { transition: background-color 240ms var(--motion-ease), color 240ms var(--motion-ease); }
+@media (hover: hover) {
+  .takeaway-button:hover, .faq-button:hover { background-color: var(--color-cobalt); color: white; }
+  .takeaway-button:hover .text-\[\#254FE0\], .takeaway-button:hover .card-copy { color: white; }
+  .agenda-button:hover { background-color: rgb(37 79 224 / .2); }
+}
+.faq-button[aria-expanded="true"] { background-color: var(--color-cobalt); color: white; }
+.faq-button[aria-expanded="true"] > span { background-color: white; color: var(--color-cobalt); }
+@media (max-width: 639px) {
+  .hero-title { font-size: clamp(1.75rem, 7.5vw, 2.5rem); }
+}
+/* Compact agenda columns have an intentional two-line description. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .process-card .card-copy { font-size: .9375rem; }
+}
+
+.ui-button:focus-visible, .ui-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Lesson cards stay in document flow; the blue state follows the scroll position. */
+.lesson-card {
+  position: relative;
+  color: var(--color-ink);
+  transition: background-color 350ms var(--motion-ease), color 350ms var(--motion-ease);
+}
+.lesson-card[data-active="true"] {
+  background-color: var(--color-cobalt);
+  color: white;
+}
+@media (hover: hover) {
+  .lesson-card[data-active="false"]:hover { background-color: #dfe7ff; }
+}
+
+
+.pricing-card, .pricing-card-header {
+  transition: background-color 260ms var(--motion-ease), color 260ms var(--motion-ease);
+}
+@media (hover: hover) {
+  .pricing-card:hover { background-color: #e4eaff; }
+  .pricing-card:hover .pricing-card-header { background-color: var(--color-cobalt); color: white; }
+}
+.pricing-card:focus-within { background-color: #e4eaff; }
+.pricing-card:focus-within .pricing-card-header { background-color: var(--color-cobalt); color: white; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-card, .pricing-card, .pricing-card-header { transition: none; }
+}
+
+/* Scroll-driven reveal: each word rises through its own text mask. */
+.hero-name-mask { display: block; overflow: clip; padding-block: .07em; margin-block: -.07em; }
+.hero-name-mask > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll-runway { height: 192px; background: #111; }
+  .hero-wordmark { animation: none; }
+  .hero-name-mask > span {
+    --word-progress: clamp(0, calc(var(--hero-name-progress, 1) * 1.3), 1);
+    transform: translateY(calc(112% * (1 - var(--word-progress))));
+  }
+  .hero-name-mask + .hero-name-mask > span {
+    --word-progress: clamp(0, calc((var(--hero-name-progress, 1) - .23) * 1.3), 1);
+  }
+
+  /* The entire takeaways surface expands into view, not just its cards. */
+  #takeaways {
+    clip-path: inset(0 calc(13% * (1 - var(--takeaways-progress, 1))) 0);
+    transform: translateY(calc(42px * (1 - var(--takeaways-progress, 1))));
+    transform-origin: center top;
+  }
+  #takeaways:focus-within { clip-path: none; transform: none; }
+
+  /* FAQ stays at its last readable position while the footer covers it. */
+  .faq-footer-stack { position: relative; isolation: isolate; }
+  .faq-footer-stack > #faq { position: sticky; top: var(--faq-pin-top, 0px); z-index: 0; }
+  .faq-footer-stack > #footer { position: relative; z-index: 1; }
+  .faq-footer-stack > #footer.in-view { animation: none; }
+
+  /* The first pass stays pinned while subsequent cards rise in sequence. */
+  @media (min-width: 1280px) and (min-height: 600px) {
+    .pricing-scroll-track[data-passes="true"]::after { content: ""; display: block; height: 68svh; }
+    .pricing-scroll-track[data-passes="true"] .pricing-scroll-grid {
+      position: sticky;
+      top: var(--pricing-pin-top, 24px);
+      align-items: stretch;
+    }
+    .pricing-scroll-track[data-passes="true"] .pricing-card:not(:first-child) {
+      --card-entry: clamp(0, calc((var(--pricing-progress, 1) - (var(--pricing-index) - 1) * .22) / .36), 1);
+      opacity: var(--card-entry);
+      transform: translateY(calc((1 - var(--card-entry)) * 100px));
+      clip-path: inset(calc((1 - var(--card-entry)) * 92%) 0 0);
+    }
+    .pricing-scroll-track[data-passes="true"] .pricing-card:focus-within {
+      opacity: 1;
+      clip-path: none;
+      transform: none;
+    }
+  }
+  @media (max-width: 1279px), (max-height: 599px) {
+    @supports (animation-timeline: view()) {
+      .pricing-card {
+        animation: pricing-card-entry linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
+      .pricing-card:focus-within { animation: none; }
+    }
+  }
+}
+@keyframes pricing-card-entry {
+  from { opacity: .2; translate: 0 42px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Keep the two-line headline vertically centered until the wordmark unfolds.
+   Both effects use the same scroll-progress value. */
+.hero-heading-motion {
+  --hero-heading-rest: 24%;
+  top: var(--hero-heading-rest);
+}
+@media (min-width: 1280px) { .hero-heading-motion { --hero-heading-rest: 27%; } }
+@media (min-width: 1536px) { .hero-heading-motion { --hero-heading-rest: 29%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-heading-motion {
+    --hero-heading-progress: var(--hero-name-progress, 0);
+    --hero-heading-start: min(50%, 50svh);
+    top: calc(var(--hero-heading-start) + (var(--hero-heading-rest) - var(--hero-heading-start)) * var(--hero-heading-progress));
+    transform: translateY(calc(-50% * (1 - var(--hero-heading-progress))));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .hero-line > span { transform: none !important; } }
